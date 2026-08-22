@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для моейи Луки</title>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #fff;
+
+  background:
+    radial-gradient(
+      circle at 50% 15%,
+      rgba(255, 104, 164, .18),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 10% 80%,
+      rgba(180, 90, 255, .10),
+      transparent 25%
+    ),
+    #09070d;
+
+  font-family: "Manrope", sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(
+      rgba(255,255,255,.7) 1px,
+      transparent 1px
+    );
+
+  background-size: 55px 55px;
+
+  opacity: .08;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 50px 20px;
+  position: relative;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+.glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: #ff5c9a;
+  filter: blur(150px);
+  opacity: .14;
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.eyebrow,
+.section-label {
+  text-transform: uppercase;
+  letter-spacing: .25em;
+  font-size: 11px;
+  color: #eaaac5;
+  margin: 0 0 20px;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(75px, 15vw, 170px);
+  line-height: .9;
+  letter-spacing: -.06em;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff,
+      #ffb5d0 55%,
+      #ff6fa7
+    );
+
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow:
+    0 20px 80px rgba(255, 91, 153, .15);
+}
+
+h1 span {
+  color: #ff78aa;
+  -webkit-text-fill-color: #ff78aa;
+}
+
+.subtitle {
+  color: #b9afb6;
+  line-height: 1.8;
+  font-size: 16px;
+  margin: 28px 0;
+}
+
+
+
+
+button {
+  border: 1px solid rgba(255,255,255,.14);
+  color: white;
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(14px);
+  border-radius: 999px;
+  padding: 14px 24px;
+  font: inherit;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 105, 163, .16);
+  border-color:
+    rgba(255, 150, 190, .35);
+  box-shadow:
+    0 15px 40px rgba(255, 70, 140, .12);
+}
+
+
+
+
+.compliments {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 120px 22px;
+  text-align: center;
+}
+
+h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(40px, 6vw, 70px);
+  margin: 0 0 55px;
+  letter-spacing: -.04em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);
+  gap: 18px;
+  text-align: left;
+}
+
+.card {
+  min-height: 190px;
+  padding: 28px;
+  border-radius: 25px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.075),
+      rgba(255,255,255,.025)
+    );
+
+  border:
+    1px solid rgba(255,255,255,.09);
+
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.06);
+  transition: .3s ease;
+  animation: appear .6s both;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color:
+    rgba(255, 125, 170, .25);
+}
+
+.card-number {
+  color: #ff77a9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.card p {
+  color: #d8d0d5;
+  line-height: 1.7;
+  margin: 20px 0 0;
+}
+
+.more-btn {
+  margin-top: 35px;
+}
+
+
+
+
+.final {
+  padding: 40px 22px 110px;
+  display: flex;
+  justify-content: center;
+}
+
+.final-card {
+  max-width: 700px;
+  text-align: center;
+  padding: 55px 35px;
+  border-radius: 35px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 107, 160, .12),
+      rgba(255,255,255,.035)
+    );
+
+  border:
+    1px solid rgba(255, 160, 195, .16);
+}
+
+.final-card h2 {
+  margin-bottom: 25px;
+}
+
+.final-card p {
+  color: #cfc4cb;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.final-card strong {
+  display: block;
+  margin-top: 25px;
+  color: #ff9fc2;
+  font-size: 18px;
+}
+
+.mini-heart {
+  font-size: 42px;
+  color: #ff79ab;
+  animation: pulse 1.8s infinite;
+}
+
+
+
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #6f666d;
+  font-size: 12px;
+}
+
+
+
+.float-heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 18px;
+  color: #ff75a8;
+  opacity: .55;
+  pointer-events: none;
+  animation:
+    floatUp linear forwards;
+  z-index: 5;
+}
+
+
+
+
+@keyframes breathe {
+
+  50% {
+    transform: scale(1.15);
+    opacity: .22;
+  }
+
+}
+
+@keyframes pulse {
+
+  50% {
+    transform: scale(1.15);
+  }
+
+}
+
+@keyframes floatUp {
+
+  to {
+    transform:
+      translateY(-110vh)
+      rotate(25deg);
+    opacity: 0;
+  }
+
+}
+
+@keyframes appear {
+
+  from {
+    opacity: 0;
+    transform:
+      translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0);
+  }
+
+}
+
+
+@media (max-width: 750px) {
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 90vh;
+  }
+
+  .compliments {
+    padding-top: 80px;
+  }
+
+}
+</style>
+<body>
+
+  <div class="hearts"></div>
+
+  <main class="page">
+
+    <section class="hero">
+      <div class="glow"></div>
+
+      <p class="eyebrow">
+        ем ну я не умею кнш ахуено все делать ну решил сайт для тебя зайка сделать
+      </p>
+
+      <h1>Лука моя принцеска <span>❤︎⁠</span></h1>
+
+      <p class="subtitle">
+        просто делаю потому что хочу сделать прятно те да... и еше я ну вчера хуиню сделал когда ситуация с сплитом было так что да это в знак извинения<br>
+       
+      </p>
+
+      <button id="scrollBtn">
+        ниже еше.
+      </button>
+    </section>
+
+
+    <section class="compliments" id="compliments">
+
+      <p class="section-label">
+        помнишь вчера говорил как хочу тебе много комплиментов сделать вот делаю
+      </p>
+
+      <h2>
+        будь тиха принцеска и читаи
+      </h2>
+
+      <div class="cards" id="cards"></div>
+
+      <button class="more-btn" id="moreBtn">
+        нашаманить еше
+      </button>
+
+    </section>
+
+
+    <section class="final">
+
+      <div class="final-card">
+
+        <div class="mini-heart">
+          ♡
+        </div>
+
+        <h2>
+          ну тут я от себя...
+        </h2>
+
+        <p>
+          я безумно рад что мы начели обшаться ты правда другая от всех  самая замечатилная просто прикрасная я рад что тогда зашел в тот воисе и поговорил стобои чесно самыи лучши день просто быт стобои для меня одно удоволствее и надеюсь уж будушем у меня чето то получится вххввххв ну я как обишал не буду прям пытатся ст обои встрч и так далее ну всегда знаи что я тебя люблю и я всегда буду рядом стобои чтоб не случилось заика я рядом пиши мне я всегда рад тэбе отвечят ты пряритете для меня
+        </p>
+
+        <strong>
+          Ты невероятна красивая. скинь ляжки пжпжпжппжпж
+        </strong>
+
+      </div>
+
+    </section>
+
+
+    <footer>
+      сделано чтоб получит фото ляжек (шучу сделал чтоб тебе порадодвать)
+    </footer>
+
+  </main>
+
+<script>
+    const compliments = [
+
+  "У тебя есть ахуеная суперспособност делать обычни день лучше весеслее и прятнее ну если кнш ты в нем побудеш",
+
+  "твои смех для меня как успокоитилнее просто такои прикраснии а улыбка простооо вауу умираю. улыбаися по чаше заика",
+
+  "С тобой хочется быть 24/7 даже если просто молчат или нечего не делать просто хоцехтся...",
+
+  "Ты красивая не только внешне В тебе есть чтото что невозможно нормально описать словами",
+
+  "Ты  самая приркасная девушка на этои планете и ваше на этои галактике вселенои да везде прям самая прикрасная",
+
+  "стобои вес мир затухает и тока светишся ты весмир какбудто в заглушке ты и правда чудо котенок",
+
+  "Ты едиствиная которог я боюсь  потерят больше всего",
+
+  "мне в тебя нравится безумнотвои характер незнаю почему говориш что тывсегда злишся выт это не так тымилашка просто и я безумно люблю твои характер и нехуя он не тяжолии я просто люди тупии",
+
+  "я так силно хоцвху быт  стобо ивсегда просто назави тупим ну я правда обожаю тебя",
+
+  "И да не забываю ты всегда будешь для меня любимои"
+
+];
+
+
+const cards = document.getElementById("cards");
+
+const moreBtn =
+  document.getElementById("moreBtn");
+
+const scrollBtn =
+  document.getElementById("scrollBtn");
+
+
+let shown = 0;
+
+
+
+
+function addCompliment() {
+
+  if (shown >= compliments.length) {
+
+    moreBtn.textContent =
+      "еше если хоч расцелуи меня";
+
+    moreBtn.disabled = true;
+
+    return;
+  }
+
+
+  const card =
+    document.createElement("article");
+
+  card.className = "card";
+
+
+  card.innerHTML = `
+    <span class="card-number">
+      ${String(shown + 1).padStart(2, "0")}
+    </span>
+
+    <p>
+      ${compliments[shown]}
+    </p>
+  `;
+
+
+  cards.appendChild(card);
+
+  shown++;
+}
+
+
+
+for (let i = 0; i < 6; i++) {
+
+  addCompliment();
+
+}
+
+
+
+moreBtn.addEventListener(
+  "click",
+  () => {
+
+    addCompliment();
+
+
+    if (shown > 6) {
+
+      cards.lastElementChild.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    }
+
+  }
+);
+
+
+
+
+scrollBtn.addEventListener(
+  "click",
+  () => {
+
+    document
+      .getElementById("compliments")
+      .scrollIntoView({
+        behavior: "smooth"
+      });
+
+  }
+);
+
+
+
+
+function createHeart() {
+
+  const heart =
+    document.createElement("div");
+
+  heart.className =
+    "float-heart";
+
+
+  heart.textContent =
+    Math.random() > .35
+      ? "♡"
+      : "♥";
+
+
+  heart.style.left =
+    Math.random() * 100 + "vw";
+
+
+  heart.style.animationDuration =
+    (5 + Math.random() * 5) + "s";
+
+
+  heart.style.fontSize =
+    (12 + Math.random() * 18) + "px";
+
+
+  document.body.appendChild(heart);
+
+
+  setTimeout(
+    () => heart.remove(),
+    10000
+  );
+
+}
+
+
+setInterval(
+  createHeart,
+  700
+);
+</script>
+
+</body>
+</html>
